@@ -25,6 +25,54 @@
       "github": "https://github.com/Rafacv23/F1-api"
     },
     {
+      "name": "OpenBacklog",
+      "slug": "openbacklog",
+      "languages": [
+        "Next.js",
+        "React",
+        "Typescript",
+        "Tailwind",
+        "Turso",
+        "Drizzle",
+        "Better Auth"
+      ],
+      "year": 2026,
+      "functionalities": [
+        "Game backlog manager focused on helping players finish more games",
+        "Personal library with status tracking, planning, and prioritization",
+        "User authentication with bilingual experience in English and Spanish",
+        "Public roadmap where users can vote on upcoming features"
+      ],
+      "img": "/openbacklog-img.avif",
+      "important": true,
+      "description": "OpenBacklog is an open-source platform to organize your game backlog, decide what to play next, and track your progress with clear planning.",
+      "live": "https://openbacklog.app",
+      "github": "https://github.com/Rafacv23/openbacklog"
+    },
+    {
+      "name": "Alcampo Supermarket Landing",
+      "slug": "alcampo-bustarviejo-landing",
+      "languages": [
+        "Next.js",
+        "React",
+        "Typescript",
+        "CSS",
+        "Google Maps",
+        "Google Analytics"
+      ],
+      "year": 2026,
+      "functionalities": [
+        "Bilingual ES/EN landing page for a local supermarket in Sierra Norte",
+        "Value proposition sections for categories and local products",
+        "Google Maps integration for reviews, location, and routes",
+        "Conversion-oriented CTAs and contact flow for local customers"
+      ],
+      "img": "/alcampo-landing-img.avif",
+      "important": true,
+      "description": "Corporate landing page for Alcampo Bustarviejo focused on showcasing local offering, building neighborhood trust, and driving store visits and contact.",
+      "live": "https://alcampobustarviejo.es"
+    },
+    {
       "name": "Ninja Path",
       "slug": "ninja-path",
       "languages": ["Astro", "Typescript", "React", "CSS", "Supabase"],

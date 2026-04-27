@@ -25,6 +25,54 @@
       "github": "https://github.com/Rafacv23/F1-api"
     },
     {
+      "name": "OpenBacklog",
+      "slug": "openbacklog",
+      "languages": [
+        "Next.js",
+        "React",
+        "Typescript",
+        "Tailwind",
+        "Turso",
+        "Drizzle",
+        "Better Auth"
+      ],
+      "year": 2026,
+      "functionalities": [
+        "Gestor de backlog para videojuegos orientado a terminar más juegos",
+        "Biblioteca personal con estados, planificación y priorización",
+        "Autenticación de usuarios y experiencia bilingüe en español e inglés",
+        "Roadmap público con votación de nuevas funcionalidades"
+      ],
+      "img": "/openbacklog-img.avif",
+      "important": true,
+      "description": "OpenBacklog es una plataforma open source para organizar tu backlog de videojuegos, decidir qué jugar después y dar seguimiento real a tu progreso.",
+      "live": "https://openbacklog.app",
+      "github": "https://github.com/Rafacv23/openbacklog"
+    },
+    {
+      "name": "Landing Supermercado Alcampo",
+      "slug": "alcampo-bustarviejo-landing",
+      "languages": [
+        "Next.js",
+        "React",
+        "Typescript",
+        "CSS",
+        "Google Maps",
+        "Google Analytics"
+      ],
+      "year": 2026,
+      "functionalities": [
+        "Landing bilingüe ES/EN para supermercado local en Sierra Norte",
+        "Secciones de propuesta de valor, categorías y producto local",
+        "Integración con Google Maps para reseñas, ubicación y rutas",
+        "CTAs y contacto orientados a conversión de clientes locales"
+      ],
+      "img": "/alcampo-landing-img.avif",
+      "important": true,
+      "description": "Landing corporativa para Alcampo Bustarviejo enfocada en comunicar oferta local, reforzar confianza de vecinos y facilitar contacto y visita a tienda.",
+      "live": "https://alcampobustarviejo.es"
+    },
+    {
       "name": "Ninja Path",
       "slug": "ninja-path",
       "languages": ["Astro", "Typescript", "React", "CSS", "Supabase"],

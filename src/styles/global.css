@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #f1f5f9;
+  --color-secondary: #c8c8cc;
+  --color-accent: #5be5cf;
+  --color-outline: #10211f;
+  --color-card: #18181b;
+  /* Carried over from the former rippleui dark theme. */
+  --color-content: #e8e8e8;
+  --color-content-muted: #bababa;
+  --color-navbar: #161616;
+  --color-focus: #343434;
+}
+
+/* Layered so utility classes (e.g. px-* on <main>) still override these, as in Tailwind 3. */
+@layer base {
+  :root {
+    color-scheme: dark;
+    color: var(--color-content);
+    background-color: #121214;
+    background-image: linear-gradient(to top, black, #101011);
+  }
+  html {
+    font-family: system-ui, sans-serif;
+    background-size: 224px;
+    scroll-behavior: smooth;
+  }
+  code {
+    font-family:
+      Menlo,
+      Monaco,
+      Lucida Console,
+      Liberation Mono,
+      DejaVu Sans Mono,
+      Bitstream Vera Sans Mono,
+      Courier New,
+      monospace;
+  }
+  main {
+    margin: auto;
+    margin-top: 6rem;
+    padding: 1rem;
+    width: 800px;
+    max-width: calc(100% - 2rem);
+    color: white;
+    font-size: 20px;
+    line-height: 1.6;
+  }
+}

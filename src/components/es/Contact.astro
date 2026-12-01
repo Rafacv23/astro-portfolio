@@ -33,9 +33,9 @@ const contactBtns = [
             <span class="text-primary text-sm" id="copy-email-btn-text">
                 Copiar email
             </span>
-            <span class="group-hover/btn:opacity-100 block transition duration-500 opacity-0 absolute h-px w-full -bottom-px inset-x-0 bg-gradient-to-r from-transparent via-accent to-transparent">
+            <span class="group-hover/btn:opacity-100 block transition duration-500 opacity-0 absolute h-px w-full -bottom-px inset-x-0 bg-linear-to-r from-transparent via-accent to-transparent">
             </span>
-            <span class="group-hover/btn:opacity-100 blur-sm block transition duration-500 opacity-0 absolute h-px w-1/2 mx-auto -bottom-px inset-x-10 bg-gradient-to-r from-transparent via-accent to-transparent"></span>
+            <span class="group-hover/btn:opacity-100 blur-xs block transition duration-500 opacity-0 absolute h-px w-1/2 mx-auto -bottom-px inset-x-10 bg-linear-to-r from-transparent via-accent to-transparent"></span>
         </button>
 </li>
     </ul>
@@ -45,7 +45,7 @@ const contactBtns = [
     document.addEventListener("DOMContentLoaded", () => {
       const email = "rafacv23@gmail.com";
       const button = document.getElementById("copy-email-btn");
-      const btnText = document.getElementById("copy-email-btn-text");
+      const btnText = document.getElementById("copy-email-btn-text")!;
   
       if (button) {
         button.addEventListener("click", () => {

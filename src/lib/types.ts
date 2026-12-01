@@ -8,5 +8,5 @@ type Project = {
   important: boolean
   description: string
   live?: string
-  github: string
+  github?: string
 }

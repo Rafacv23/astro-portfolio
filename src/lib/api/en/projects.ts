@@ -5,11 +5,6 @@ export const getAllProjects = (): Project[] => {
   return projectsData.projects
 }
 
-// Return a single project based on its slug
-export const getProjectBySlug = (slug: string): Project => {
-  return projectsData.projects.find((project) => project.slug === slug)
-}
-
 // Return all the projects that are marked as important
 export const getImportantProjects = (): Project[] => {
   return projectsData.projects.filter((project) => project.important)

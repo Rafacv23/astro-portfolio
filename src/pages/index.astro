@@ -3,6 +3,7 @@ import Card from '@components/Card.astro'
 import Layout from '@layouts/Layout.astro'
 import { SITE_DESCRIPTION, SITE_NAME } from '@lib/constants'
 import Hero from '@components/Hero.astro'
+import About from '@components/About.astro'
 import Contact from '@components/Contact.astro'
 import Experience from '@components/Experience.astro'
 import Section from '@components/ui/Section.astro'
@@ -24,6 +25,9 @@ const importantProjects = getImportantProjects()
             ))}
         </ul>
     </Section>
+        <Section title='About'>
+            <About/>
+        </Section>
         <Section title='Contact'>
             <Contact/>
         </Section>

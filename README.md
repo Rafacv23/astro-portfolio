@@ -35,6 +35,15 @@ The form posts to `POST /api/contact`, which sends the message through [Resend](
 
 Run `pnpm test` for the validation tests.
 
+## "Currently" section (Notion)
+
+The About section fetches `GET /api/now` (cached at the CDN for 10 minutes), which queries three Notion databases in parallel: **Libros**, **Películas**, and **Videojuegos**.
+
+1. Go to [Notion Integrations](https://www.notion.so/profile/integrations) and click **New integration**.
+2. Create an **Internal** integration (read-only content capabilities are enough) and copy its **Internal Integration Secret** (`ntn_...` / `secret_...`).
+3. In Notion, open each of the three databases (**Libros**, **Películas**, and **Videojuegos** — plus the **Autores** database if you want book authors resolved), click the **`•••`** menu in the top-right corner → **Connections** → **Connect to**, and select your integration.
+4. Set `NOTION_TOKEN` in your local `.env` and in Vercel under **Project → Settings → Environment Variables**, then redeploy.
+
 ---
 
 ## My Profile

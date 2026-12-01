@@ -16,6 +16,7 @@ export default defineConfig({
     schema: {
       RESEND_API_KEY: envField.string({ context: "server", access: "secret", optional: true }),
       CONTACT_TO_EMAIL: envField.string({ context: "server", access: "secret", optional: true }),
+      NOTION_TOKEN: envField.string({ context: "server", access: "secret", optional: true }),
     },
   },
   // Strips trailing slashes, so old /en/ URLs also reach the redirects below.

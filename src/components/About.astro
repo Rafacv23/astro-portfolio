@@ -1,0 +1,83 @@
+---
+import { BookOpen, Clapperboard, Gamepad2 } from "lucide-astro"
+
+const cells = [
+  { key: "reading", label: "Reading", Icon: BookOpen },
+  { key: "watched", label: "Watched", Icon: Clapperboard },
+  { key: "playing", label: "Playing", Icon: Gamepad2 },
+] as const
+---
+
+<div class="mb-12 flex flex-col gap-6">
+  <!-- TODO(copy): review -->
+  <p class="text-sm leading-relaxed text-zinc-300">
+    I'm a software developer based in Spain, currently building web applications remotely at Lockzone. I care about clean interfaces, fast sites, and shipping things that stay simple to maintain. Outside of code, I'm usually reading, watching a movie, or working through my games backlog.
+  </p>
+
+  <div id="currently-block" class="flex flex-col gap-3">
+    <h3 class="text-xs font-semibold uppercase tracking-wider text-secondary">Currently</h3>
+    <ul class="grid gap-3 sm:grid-cols-3">
+      {cells.map(({ key, label, Icon }) => (
+        <li
+          data-now-cell={key}
+          class="flex items-start gap-3 rounded-md bg-card p-3.5 ring-1 ring-slate-200/10"
+        >
+          <Icon class="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+          <div class="min-w-0 flex-1">
+            <p class="text-xs text-secondary">{label}</p>
+            <div data-now-skeleton class="mt-1.5 flex flex-col gap-1.5" aria-hidden="true">
+              <div class="h-3.5 w-3/4 animate-pulse rounded bg-zinc-800"></div>
+              <div class="h-3 w-1/2 animate-pulse rounded bg-zinc-800/70"></div>
+            </div>
+            <div data-now-content class="mt-0.5 hidden">
+              <p data-now-title class="text-sm font-medium text-primary"></p>
+              <p data-now-subtitle class="hidden text-xs text-secondary"></p>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>
+
+<script>
+  import type { NowResponse } from "@lib/now"
+
+  document.addEventListener("astro:page-load", async () => {
+    const block = document.getElementById("currently-block")
+    if (!block) return
+
+    try {
+      const res = await fetch("/api/now")
+      if (!res.ok) throw new Error(`HTTP ${res.status}`)
+      const data = (await res.json()) as NowResponse
+
+      let visibleCount = 0
+      for (const cell of block.querySelectorAll<HTMLElement>("[data-now-cell]")) {
+        const key = cell.dataset.nowCell as keyof NowResponse
+        const item = data[key]
+        if (!item?.title) {
+          cell.classList.add("hidden")
+          continue
+        }
+
+        cell.querySelector("[data-now-skeleton]")?.classList.add("hidden")
+        const content = cell.querySelector("[data-now-content]")
+        const title = cell.querySelector("[data-now-title]")
+        const subtitle = cell.querySelector("[data-now-subtitle]")
+
+        if (title) title.textContent = item.title
+        if (subtitle && item.subtitle) {
+          subtitle.textContent = item.subtitle
+          subtitle.classList.remove("hidden")
+        }
+        content?.classList.remove("hidden")
+        visibleCount++
+      }
+
+      if (visibleCount === 0) block.classList.add("hidden")
+    } catch {
+      block.classList.add("hidden")
+    }
+  })
+</script>

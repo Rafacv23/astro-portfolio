@@ -12,10 +12,12 @@ export default defineConfig({
   output: "static",
   adapter: vercel(),
   site: SITE_URL,
+  // Strips trailing slashes, so old /en/ URLs also reach the redirects below.
+  trailingSlash: "never",
   // Astro 7 defaults to "jsx", which strips spaces between inline elements.
   compressHTML: true,
-  i18n: {
-    defaultLocale: "es",
-    locales: ["es", "en"],
+  redirects: {
+    "/en": { status: 301, destination: "/" },
+    "/en/projects": { status: 301, destination: "/projects" },
   },
 })

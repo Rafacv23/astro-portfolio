@@ -1,10 +1,10 @@
 ---
-import { Linkedin, Github, Languages } from "lucide-astro";
+import { Linkedin, Github } from "lucide-astro";
 ---
 
 <div class="fixed inset-x-0 top-0 z-50 w-full items-center px-2 py-2.5 sm:px-4 bg-navbar/70 backdrop-blur-[8px] backdrop-saturate-50 shadow-xl mx-auto flex justify-between lg:justify-evenly text-primary">
 	<div>
-		<a class="rounded-lg px-3 py-2 cursor-pointer transition-colors hover:text-content-muted flex items-center gap-2 text-primary" href="/en" title="Home">
+		<a class="rounded-lg px-3 py-2 cursor-pointer transition-colors hover:text-content-muted flex items-center gap-2 text-primary" href="/" title="Home">
 			rafacanosa.dev
 		</a>
 	</div>
@@ -15,9 +15,6 @@ import { Linkedin, Github, Languages } from "lucide-astro";
 			</a>
 			<a title="Github" rel="noreferrer" target="_blank" href="https://github.com/Rafacv23" class="rounded-lg px-3 py-2 cursor-pointer transition-colors hover:text-content-muted text-content text-sm flex flex-row items-center">
 				<Github class="w-5 h-5" />
-			</a>
-			<a title="Cambiar a la versión en español" href={"/"} class="rounded-lg px-3 py-2 cursor-pointer transition-colors hover:text-content-muted text-content text-sm flex flex-row items-center">
-				<Languages class="w-5 h-5" />
 			</a>
 		</div>
 	</div>

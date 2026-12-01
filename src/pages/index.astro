@@ -1,26 +1,26 @@
 ---
-import Layout from '@layouts/es/Layout.astro';
-import Card from '@components/es/Card.astro'
-import { SITE_DESCRIPTION_ES, SITE_NAME_ES, SITE_URL } from '@lib/constants';
-import { getImportantProjects } from '@lib/api/es/projects';
-import Hero from '@components/es/Hero.astro';
-import Section from '@components/ui/Section.astro';
-import Contact from '@components/es/Contact.astro';
+import Card from '@components/Card.astro'
+import Layout from '@layouts/Layout.astro'
+import { SITE_DESCRIPTION, SITE_NAME } from '@lib/constants'
+import Hero from '@components/Hero.astro'
+import Contact from '@components/Contact.astro'
+import Section from '@components/ui/Section.astro'
+import { getImportantProjects } from '@lib/projects'
 
 const importantProjects = getImportantProjects()
 ---
 
-<Layout title={SITE_NAME_ES} description={SITE_DESCRIPTION_ES} canonical={SITE_URL}>
+<Layout title={SITE_NAME} description={SITE_DESCRIPTION}>
     <main>
         <Hero/>
-        <Section title='Proyectos' more>    
+        <Section title='Projects' more>    
         <ul>
             {importantProjects.map((project) => (
                 <Card project={project}/>
             ))}
         </ul>
     </Section>
-        <Section title='Contacto'>
+        <Section title='Contact'>
             <Contact/>
         </Section>
     </main>

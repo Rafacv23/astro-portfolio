@@ -10,3 +10,19 @@ type Project = {
   live?: string
   github?: string
 }
+
+type Job = {
+  company: string
+  role: string
+  location: string
+  start: string // YYYY-MM
+  end: string | null // null = ongoing
+  description: string
+  url: string
+  projects: {
+    name: string
+    description: string
+    stack: string[]
+    link: string | null
+  }[]
+}

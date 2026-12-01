@@ -1,0 +1,15 @@
+[
+  {
+    "company": "Lockzone",
+    "role": "Software Developer",
+    "location": "Remote",
+    "start": "2026-02",
+    "end": null,
+    "description": "TODO",
+    "url": "TODO",
+    "projects": [
+      { "name": "Aurea", "description": "TODO", "stack": ["TODO"], "link": null },
+      { "name": "TODO", "description": "TODO", "stack": ["TODO"], "link": null }
+    ]
+  }
+]

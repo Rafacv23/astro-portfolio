@@ -9,7 +9,7 @@ interface Props {
 const { title, more } = Astro.props;
 ---
 
-<section id={title.toLowerCase()}>
+<section id={title.toLowerCase()} class="scroll-mt-24">
     <header class="flex justify-between items-center mb-8">
         <h2 class="text-3xl font-bold mb-4 text-primary">{title}</h2>
         {more ? 

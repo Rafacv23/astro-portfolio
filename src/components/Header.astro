@@ -1,21 +1,25 @@
 ---
 import { Linkedin, Github } from "lucide-astro";
+
+// Root-relative so the anchors also work from /projects and /links.
+const sections = ["Experience", "Projects", "Contact"];
 ---
 
-<div class="fixed inset-x-0 top-0 z-50 w-full items-center px-2 py-2.5 sm:px-4 bg-navbar/70 backdrop-blur-[8px] backdrop-saturate-50 shadow-xl mx-auto flex justify-between lg:justify-evenly text-primary">
-	<div>
-		<a class="rounded-lg px-3 py-2 cursor-pointer transition-colors hover:text-content-muted flex items-center gap-2 text-primary" href="/" title="Home">
-			rafacanosa.dev
+<header class="fixed inset-x-0 top-0 z-50 w-full items-center px-2 py-2.5 sm:px-4 bg-navbar/70 backdrop-blur-[8px] backdrop-saturate-50 shadow-xl mx-auto flex justify-between lg:justify-evenly text-primary">
+	<a class="rounded-lg px-3 py-2 cursor-pointer transition-colors hover:text-content-muted flex items-center gap-2 text-primary" href="/" title="Home">
+		rafacanosa.dev
+	</a>
+	<nav class="flex items-center">
+		{sections.map((name) => (
+			<a href={`/#${name.toLowerCase()}`} class="hidden sm:block rounded-lg px-3 py-2 text-sm transition-colors hover:text-content-muted text-content">
+				{name}
+			</a>
+		))}
+		<a class="text-sm flex flex-row items-center rounded-lg px-3 py-2 cursor-pointer transition-colors hover:text-content-muted text-content" title="Linkedin" aria-label="LinkedIn" href="https://www.linkedin.com/in/rafa-canosa-vallejo-6328a5194/" rel="noreferrer" target="_blank">
+			<Linkedin class="w-5 h-5"/>
 		</a>
-	</div>
-	<div>
-		<div class="flex items-center">
-			<a class="text-sm flex flex-row items-center rounded-lg px-3 py-2 cursor-pointer transition-colors hover:text-content-muted text-content" title="Linkedin" href="https://www.linkedin.com/in/rafa-canosa-vallejo-6328a5194/" rel="noreferrer" target="_blank">
-				<Linkedin class="w-5 h-5"/>
-			</a>
-			<a title="Github" rel="noreferrer" target="_blank" href="https://github.com/Rafacv23" class="rounded-lg px-3 py-2 cursor-pointer transition-colors hover:text-content-muted text-content text-sm flex flex-row items-center">
-				<Github class="w-5 h-5" />
-			</a>
-		</div>
-	</div>
-</div>
+		<a title="Github" aria-label="GitHub" rel="noreferrer" target="_blank" href="https://github.com/Rafacv23" class="rounded-lg px-3 py-2 cursor-pointer transition-colors hover:text-content-muted text-content text-sm flex flex-row items-center">
+			<Github class="w-5 h-5" />
+		</a>
+	</nav>
+</header>

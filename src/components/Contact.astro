@@ -1,70 +1,89 @@
 ---
 import { Github, Linkedin, Coffee, Mail } from "lucide-astro"
-import ContactBtn from "@components/ui/ContactBtn.astro"
 
-const contactBtns = [
-    {
-        logo: Github,
-        title: "GitHub",
-        link: "https://github.com/Rafacv23"
-    },
-    {
-        logo: Linkedin,
-        title: "Linkedin",
-        link: "https://www.linkedin.com/in/rafa-canosa-vallejo-6328a5194/"
-    },
-    {
-        logo: Coffee,
-        title: "Buy me a coffee",
-        link: "https://ko-fi.com/rafacanosa"
-    }
+const links = [
+    { logo: Github, title: "GitHub", link: "https://github.com/Rafacv23" },
+    { logo: Linkedin, title: "LinkedIn", link: "https://www.linkedin.com/in/rafa-canosa-vallejo-6328a5194/" },
+    { logo: Coffee, title: "Ko-fi", link: "https://ko-fi.com/rafacanosa" },
 ]
+
+const inputClass = "w-full rounded-md bg-card px-4 py-2 text-sm text-primary placeholder:text-secondary/60 outline-none ring-1 ring-focus focus:ring-accent"
 ---
-<div>
-    <ul class="flex flex-col gap-4">
-            {contactBtns.map((btn) => (
-              <li id={btn.title}>
-                <ContactBtn logo={btn.logo} title={btn.title} link={btn.link}/>
-              </li>
-            ))}
-<li>
-    <button class="relative group/btn flex space-x-2 items-center justify-start px-4 w-full text-primary rounded-md h-10 font-medium shadow-input bg-gray-50 dark:bg-card dark:shadow-[0px_0px_1px_1px_var(--neutral-800)]"  id="copy-email-btn">
-            <Mail class="h-4 w-4"/>
-            <span class="text-primary text-sm" id="copy-email-btn-text">
-                Copy email
-            </span>
-            <span class="group-hover/btn:opacity-100 block transition duration-500 opacity-0 absolute h-px w-full -bottom-px inset-x-0 bg-linear-to-r from-transparent via-accent to-transparent">
-            </span>
-            <span class="group-hover/btn:opacity-100 blur-xs block transition duration-500 opacity-0 absolute h-px w-1/2 mx-auto -bottom-px inset-x-10 bg-linear-to-r from-transparent via-accent to-transparent"></span>
-        </button>
-</li>
+<div class="flex flex-col gap-6">
+    <form id="contact-form" action="/api/contact" method="post" class="flex flex-col gap-4">
+        <div class="grid gap-4 sm:grid-cols-2">
+            <label class="flex flex-col gap-1 text-sm text-secondary">
+                Name
+                <input class={inputClass} name="name" required maxlength="100" autocomplete="name" />
+            </label>
+            <label class="flex flex-col gap-1 text-sm text-secondary">
+                Email
+                <input class={inputClass} name="email" type="email" required maxlength="254" autocomplete="email" />
+            </label>
+        </div>
+        <label class="flex flex-col gap-1 text-sm text-secondary">
+            Message
+            <textarea class={inputClass} name="message" required maxlength="5000" rows="5"></textarea>
+        </label>
+        <!-- Honeypot: hidden from people, bots fill it in. -->
+        <div aria-hidden="true" class="absolute -left-[9999px]">
+            <label>Company <input name="company" tabindex="-1" autocomplete="off" /></label>
+        </div>
+        <div class="flex items-center gap-4">
+            <button type="submit" class="rounded-md bg-accent px-5 py-2 text-sm font-semibold text-outline transition hover:opacity-90 disabled:opacity-50">
+                Send message
+            </button>
+            <p id="contact-status" role="status" aria-live="polite" class="text-sm text-secondary"></p>
+        </div>
+    </form>
+
+    <ul class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-secondary">
+        {links.map(({ logo: Logo, title, link }) => (
+            <li>
+                <a href={link} target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 hover:text-accent">
+                    <Logo class="h-4 w-4" />{title}
+                </a>
+            </li>
+        ))}
+        <li>
+            <button id="copy-email-btn" type="button" class="inline-flex items-center gap-1.5 hover:text-accent">
+                <Mail class="h-4 w-4" /><span id="copy-email-btn-text">Copy email</span>
+            </button>
+        </li>
     </ul>
 </div>
 
 <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      const email = "rafacv23@gmail.com";
-      const button = document.getElementById("copy-email-btn");
-      const btnText = document.getElementById("copy-email-btn-text")!;
-  
-      if (button) {
-        button.addEventListener("click", () => {
-          if (navigator.clipboard) {
-            navigator.clipboard
-              .writeText(email)
-              .then(() => {
-                btnText.innerText = "Copied!";
-                setTimeout(() => {
-                  btnText.innerText = "Copy email";
-                }, 2000);
-              })
-              .catch((err) => {
-                console.error("Could not copy email:", err);
-              });
-          } else {
-            console.error("Clipboard API is not supported in this browser.");
-          }
-        });
-      }
-    });
+    document.addEventListener("astro:page-load", () => {
+        const form = document.getElementById("contact-form") as HTMLFormElement | null
+        if (!form) return
+        const status = document.getElementById("contact-status")!
+        const submit = form.querySelector("button[type=submit]") as HTMLButtonElement
+
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault()
+            submit.disabled = true
+            status.className = "text-sm text-secondary"
+            status.textContent = "Sending…"
+            try {
+                const res = await fetch(form.action, { method: "POST", body: new FormData(form) })
+                status.textContent = await res.text()
+                status.className = `text-sm ${res.ok ? "text-accent" : "text-red-400"}`
+                if (res.ok) form.reset()
+            } catch {
+                status.className = "text-sm text-red-400"
+                status.textContent = "Network error. Please try again."
+            } finally {
+                submit.disabled = false
+            }
+        })
+
+        const btnText = document.getElementById("copy-email-btn-text")!
+        document.getElementById("copy-email-btn")!.addEventListener("click", () => {
+            navigator.clipboard?.writeText("rafacv23@gmail.com").then(() => {
+                btnText.innerText = "Copied!"
+                setTimeout(() => (btnText.innerText = "Copy email"), 2000)
+            }).catch((err) => console.error("Could not copy email:", err))
+        })
+    })
 </script>

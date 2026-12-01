@@ -1,4 +1,4 @@
-import { defineConfig } from "astro/config"
+import { defineConfig, envField } from "astro/config"
 import tailwindcss from "@tailwindcss/vite"
 import sitemap from "@astrojs/sitemap"
 import vercel from "@astrojs/vercel"
@@ -12,6 +12,12 @@ export default defineConfig({
   output: "static",
   adapter: vercel(),
   site: SITE_URL,
+  env: {
+    schema: {
+      RESEND_API_KEY: envField.string({ context: "server", access: "secret", optional: true }),
+      CONTACT_TO_EMAIL: envField.string({ context: "server", access: "secret", optional: true }),
+    },
+  },
   // Strips trailing slashes, so old /en/ URLs also reach the redirects below.
   trailingSlash: "never",
   // Astro 7 defaults to "jsx", which strips spaces between inline elements.

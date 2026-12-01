@@ -24,6 +24,17 @@ Welcome to my personal portfolio website! This project serves as a showcase of m
 
 This website is available in both English and Spanish to cater to a wider audience.
 
+## Contact form
+
+The form posts to `POST /api/contact`, which sends the message through [Resend](https://resend.com) from `contact@rafacanosa.dev` with `reply-to` set to the visitor.
+
+1. In Resend, go to **Domains → Add domain**, add `rafacanosa.dev`, and create the DNS records it shows (SPF, DKIM, and optionally DMARC) at your DNS provider. Wait until the domain shows **Verified**.
+2. Create an API key under **API Keys** (sending access is enough).
+3. In Vercel, open **Project → Settings → Environment Variables** and set `RESEND_API_KEY` and `CONTACT_TO_EMAIL` (the inbox that receives messages) for Production and Preview, then redeploy.
+4. For local development, copy `.env.example` to `.env` and fill in the same values.
+
+Run `pnpm test` for the validation tests.
+
 ---
 
 ## My Profile

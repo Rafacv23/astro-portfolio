@@ -9,7 +9,8 @@
     "url": "TODO",
     "projects": [
       { "name": "Aurea", "description": "Full stack developer on Aurea, an AI-powered suite for creating and editing video, image, audio and 3D. I build the React interface and the flows around it, from generation to asset management.", "stack": ["React", "AWS", "Tailwind", "Vitest", "Zustand"], "link": "https://aureasuite.ai" },
-      { "name": "Aurea Ritmo", "stack": [], "link": "https://www.linkedin.com/company/aurea-ritmo/" }
+      { "name": "Aurea Ritmo", "stack": [], "link": "https://www.linkedin.com/company/aurea-ritmo/" },
+      { "name": "Civersia", "description": "I worked on the plugin that integrates Civersia and its 3D generation with Shopify.", "stack": [], "link": "https://www.linkedin.com/company/civersia/about/" }
     ]
   }
 ]

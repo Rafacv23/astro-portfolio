@@ -19,6 +19,7 @@ Welcome to my personal portfolio website! This project serves as a showcase of m
 
 - **Astro:** This website is built using Astro, a modern static site generator for building faster websites.
 - **Tailwind CSS:** The design and styling of the website are powered by Tailwind CSS, a utility-first CSS framework.
+- **Inter:** Self-hosted variable font via `@fontsource-variable/inter`.
 
 ## Language
 

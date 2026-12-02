@@ -1,20 +1,13 @@
 ---
 // TODO(copy): review
-import Layout from "@layouts/Layout.astro";
-import { SITE_DESCRIPTION, SITE_NAME } from "@lib/constants";
-import { ArrowLeft, Frown } from "lucide-astro";
+import Layout from "@layouts/Layout.astro"
+import { SITE_DESCRIPTION, SITE_NAME } from "@lib/constants"
 ---
 
 <Layout title={`Page not found | ${SITE_NAME}`} description={SITE_DESCRIPTION}>
-    <main class="h-screen items-center justify-center flex flex-col gap-4">
-        <Frown class="h-10 w-10" />
-        <h1 class="flex items-center gap-2 text-4xl font-bold text-slate-100">
-            404
-        </h1>
-        <p class="text-lg text-zinc-300">This page doesn't exist, or it moved.</p>
-        <a href="/" class="h-10 px-5 justify-center rounded-xl text-sm font-medium cursor-pointer select-none transition ease-in active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus text-slate-100 hover:text-accent mt-8 flex items-center gap-2">
-            <ArrowLeft class="h-4 w-4" />
-            Back home
-        </a>
-    </main>
+  <main class="flex min-h-[60vh] flex-1 flex-col justify-center">
+    <p class="font-mono text-xs text-muted">404</p>
+    <h1 class="mt-2 text-[17px] font-semibold leading-snug">This page doesn't exist, or it moved.</h1>
+    <a href="/" class="link mt-4 w-fit text-sm">Back home</a>
+  </main>
 </Layout>

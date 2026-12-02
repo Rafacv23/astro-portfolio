@@ -6,6 +6,7 @@ type Project = {
   functionalities: string[]
   img: string
   important: boolean
+  featured?: boolean
   description: string
   live?: string
   github?: string
@@ -25,4 +26,11 @@ type Job = {
     stack: string[]
     link: string | null
   }[]
+}
+
+type Education = {
+  school: string
+  degree: string
+  location: string
+  url?: string | null
 }

@@ -1,0 +1,73 @@
+---
+import experience from "@lib/data/experience.json"
+import education from "@lib/data/education.json"
+import { ArrowUpRight } from "lucide-astro"
+
+const jobs: Job[] = experience
+const schools: Education[] = education
+
+// "2026-02" → "Feb 2026"
+const formatMonth = (ym: string) =>
+  new Date(`${ym}-01T00:00:00Z`).toLocaleDateString("en-US", {
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  })
+
+const initials = (name: string) => name.charAt(0).toUpperCase()
+---
+
+<ul>
+  {jobs.map((job) => (
+    <li class="flex items-start gap-4 rounded-xl px-3 -mx-3 py-3">
+      <span class="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-full bg-surface text-[13px] font-semibold text-secondary ring-1 ring-border">
+        {initials(job.company)}
+      </span>
+      <div class="min-w-0 flex-1 border-b border-border pb-3">
+        <div class="flex flex-wrap items-baseline justify-between gap-x-3">
+          <h3 class="text-sm font-medium text-primary">{job.company}</h3>
+          <span class="font-mono text-xs tabular-nums text-muted">
+            {formatMonth(job.start)} – {job.end ? formatMonth(job.end) : "Present"}
+          </span>
+        </div>
+        <p class="mt-0.5 text-sm text-secondary">{job.role} · {job.location}</p>
+        {job.description && <p class="mt-1.5 text-sm text-muted">{job.description}</p>}
+        {job.projects.length > 0 && (
+          <ul class="mt-2 flex flex-col gap-2">
+            {job.projects.map((project) => (
+              <li class="text-sm text-secondary">
+                {project.link ? (
+                  <a class="link inline-flex items-baseline" href={project.link} target="_blank" rel="noreferrer noopener">
+                    {project.name}
+                    <ArrowUpRight class="ml-0.5 inline h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                ) : (
+                  <span class="text-primary">{project.name}</span>
+                )}
+                <span class="text-muted"> — {project.description}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </li>
+  ))}
+</ul>
+
+<h3 class="mt-8 mb-1 text-[13px] text-muted lowercase">Education</h3>
+<ul>
+  {schools.map((school) => (
+    <li class="flex items-start gap-4 px-3 -mx-3 py-3">
+      <span class="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-full bg-surface text-[13px] font-semibold text-secondary ring-1 ring-border">
+        {initials(school.school)}
+      </span>
+      <div class="min-w-0 flex-1">
+        <div class="flex flex-wrap items-baseline justify-between gap-x-3">
+          <h4 class="text-sm font-medium text-primary">{school.school}</h4>
+          <span class="text-xs text-muted">{school.location}</span>
+        </div>
+        <p class="mt-0.5 text-sm text-secondary">{school.degree}</p>
+      </div>
+    </li>
+  ))}
+</ul>

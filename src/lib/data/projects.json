@@ -20,6 +20,7 @@
       ],
       "img": "/f1-connect-api-img.avif",
       "important": true,
+      "featured": true,
       "description": "A free, easy-to-use Formula 1 API ready for your next project, with up-to-date docs and an official SDK on npm.",
       "live": "https://f1api.dev",
       "github": "https://github.com/Rafacv23/F1-api"
@@ -45,6 +46,7 @@
       ],
       "img": "/openbacklog-img.avif",
       "important": true,
+      "featured": true,
       "description": "OpenBacklog is an open-source platform to organize your game backlog, decide what to play next, and track your progress with clear planning.",
       "live": "https://openbacklog.app",
       "github": "https://github.com/Rafacv23/openbacklog"
@@ -69,6 +71,7 @@
       ],
       "img": "/alcampo-landing-img.avif",
       "important": true,
+      "featured": true,
       "description": "Landing page for Alcampo Bustarviejo that showcases the local store, builds neighborhood trust, and drives visits and contact.",
       "live": "https://alcampobustarviejo.es"
     },
@@ -109,6 +112,7 @@
       ],
       "img": "/pokewordle-img.avif",
       "important": true,
+      "featured": true,
       "description": "A Wordle-style game where you have 7 attempts to guess a secret Pokémon.",
       "live": "https://pokemonwordle.vercel.app/",
       "github": "https://github.com/Rafacv23/pokewordle"
@@ -266,6 +270,7 @@
       ],
       "img": "/digger-browser.avif",
       "important": true,
+      "featured": true,
       "description": "A search engine that reads the top results from other search engines and summarizes them with AI. Also available as a desktop app for macOS and Windows.",
       "live": "https://digger-browser.vercel.app/",
       "github": "https://github.com/Rafacv23/digger-browser"

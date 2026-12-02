@@ -1,93 +1,92 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #f1f5f9;
-  --color-secondary: #c8c8cc;
-  --color-accent: #5be5cf;
-  --color-outline: #10211f;
-  --color-card: #18181b;
-  /* Carried over from the former rippleui dark theme. */
-  --color-content: #e8e8e8;
-  --color-content-muted: #bababa;
-  --color-navbar: #161616;
-  --color-focus: #343434;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  --color-bg: #ffffff;
+  --color-primary: #404040;
+  --color-secondary: #737373;
+  --color-muted: #a3a3a3;
+  --color-border: #f0f0f0;
+  --color-field: #e5e5e5;
+  --color-hover: #fafafa;
+  --color-surface: #fafafa;
+  --color-accent: #0f766e;
+  --color-dot: #4ade80;
 }
 
-/* Layered so utility classes (e.g. px-* on <main>) still override these, as in Tailwind 3. */
+/* The reference site flips with the OS; we do the same, no toggle. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #0a0a0a;
+    --color-primary: #d4d4d4;
+    --color-secondary: #a3a3a3;
+    --color-muted: #737373;
+    --color-border: #1a1a1a;
+    --color-field: #262626;
+    --color-hover: #171717;
+    --color-surface: #141414;
+    --color-accent: #5be5cf;
+    --color-dot: #4ade80;
+  }
+}
+
 @layer base {
   :root {
-    color-scheme: dark;
-    color: var(--color-content);
-    background-color: #121214;
-    background-image: linear-gradient(to top, black, #101011);
+    color-scheme: light dark;
   }
+
   html {
-    font-family: system-ui, sans-serif;
-    background-size: 224px;
+    font-family: var(--font-sans);
     scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
-  code {
-    font-family:
-      Menlo,
-      Monaco,
-      Lucida Console,
-      Liberation Mono,
-      DejaVu Sans Mono,
-      Bitstream Vera Sans Mono,
-      Courier New,
-      monospace;
-  }
-  main {
-    margin: auto;
-    margin-top: 6rem;
-    padding: 1rem;
-    width: 800px;
-    max-width: calc(100% - 2rem);
-    color: white;
-    font-size: 20px;
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-primary);
+    font-size: 15px;
     line-height: 1.6;
   }
-}
 
-/* Unified hover: every link/button eases its colour, opacity and shadow changes. */
-@layer base {
+  ::selection {
+    background-color: color-mix(in oklab, var(--color-accent) 25%, transparent);
+  }
+
   a,
   button {
-    transition-property: color, background-color, border-color, opacity, box-shadow, translate, scale;
-    transition-duration: 200ms;
+    transition-property: color, background-color, border-color, opacity;
+    transition-duration: 150ms;
     transition-timing-function: ease-out;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 4px;
   }
 }
 
-/* Layered so utilities on the same element still win. */
 @layer components {
-  /* Hero entrance on load (CSS only, so it runs without JS). Stagger with --i. */
-  @keyframes enter {
-    from {
-      opacity: 0;
-      translate: 0 1rem;
-    }
-  }
-  .enter {
-    animation: enter 600ms ease-out both;
-    animation-delay: calc(var(--i, 0) * 120ms);
+  /* Inline links borrow the reference's underline and tint it with the accent. */
+  a.link[href] {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    text-decoration-color: color-mix(in oklab, var(--color-accent) 55%, transparent);
   }
 
-  /* Scroll reveal: the observer in Layout.astro adds .reveal-on to <html>, then .is-visible
-     and a per-batch --i to each element. Only hidden once that script runs and motion is
-     welcome, so content never stays invisible if JS fails. */
-  @media (prefers-reduced-motion: no-preference) {
-    .reveal-on .reveal:not(.is-visible) {
-      opacity: 0;
-      translate: 0 1.5rem;
-    }
-    .reveal {
-      transition: opacity 600ms ease-out, translate 600ms ease-out;
-      transition-delay: calc(var(--i, 0) * 60ms);
-    }
+  a.link[href]:hover {
+    color: var(--color-accent);
+    text-decoration-color: currentColor;
   }
 
-  /* Skeleton shimmer: a soft highlight sweeping over the existing bg colour. */
+  /* Neutral skeleton shimmer for the Currently rows. */
   @keyframes shimmer {
     from {
       background-position: 200% 0;
@@ -96,11 +95,18 @@
       background-position: -100% 0;
     }
   }
+
   .shimmer {
-    background-image: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.06), transparent);
+    background-image: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.05), transparent);
     background-size: 200% 100%;
     background-repeat: no-repeat;
     animation: shimmer 1.6s ease-in-out infinite;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .shimmer {
+      background-image: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.06), transparent);
+    }
   }
 }
 
@@ -110,10 +116,7 @@
   }
   *,
   ::before,
-  ::after,
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
+  ::after {
     animation: none !important;
     transition: none !important;
   }

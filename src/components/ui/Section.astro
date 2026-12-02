@@ -1,25 +1,16 @@
 ---
-import ArrowRight from '@lib/icons/ArrowRight.astro';
-
 interface Props {
-    title: string;
-    more?: boolean
+  title: string
+  more?: boolean
 }
 
-const { title, more } = Astro.props;
+const { title, more } = Astro.props
 ---
 
-<section id={title.toLowerCase()} class="scroll-mt-24">
-    <header class="reveal flex justify-between items-center mb-8">
-        <h2 class="text-3xl font-bold mb-4 text-primary">{title}</h2>
-        {more ? 
-        <a href="/projects" class="group mb-2 inline-flex items-center font-semibold leading-tight hover:text-accent text-sm gap-1 text-secondary">
-            <!-- TODO(copy): review -->
-            All projects
-            <ArrowRight/>
-        </a>
-        : null
-    }
-    </header>
-        <slot/>
+<section id={title.toLowerCase()} class="mt-12 scroll-mt-10">
+  <div class="mb-1 flex items-baseline justify-between gap-4">
+    <h2 class="text-[13px] text-muted lowercase">{title}</h2>
+    {more ? <a href="/projects" class="link text-[13px] text-secondary">All projects</a> : null}
+  </div>
+  <slot />
 </section>

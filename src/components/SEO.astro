@@ -11,6 +11,9 @@ const isNotFound = Astro.url.pathname.startsWith("/404")
 
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0a" />
+<meta name="color-scheme" content="light dark" />
 <title>{title}</title>
 <meta name="description" content={description} />
 {isNotFound ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalURL} />}

@@ -1,0 +1,71 @@
+---
+import { Github, Linkedin, Mail } from "lucide-astro"
+import { Image } from "astro:assets"
+import { AVAILABILITY, EMAIL, GITHUB_URL, LINKEDIN_URL } from "@lib/constants"
+---
+
+<header class="flex items-start gap-4">
+  <Image
+    src="/avatar.avif"
+    alt="Rafa Canosa"
+    width={72}
+    height={72}
+    loading="eager"
+    fetchpriority="high"
+    class="mt-0.5 h-9 w-9 shrink-0 rounded-full border border-border object-cover object-top"
+  />
+
+  <div class="min-w-0">
+    <h1 class="text-[17px] leading-snug">
+      <span class="font-semibold">Rafa Canosa</span> is a software developer.
+    </h1>
+
+    <p class="mt-3 text-secondary">
+      I build web applications at <a class="link" href="https://lockzonehub.com" target="_blank" rel="noreferrer noopener">Lockzone</a>,
+      working remotely from Spain. I care about clean interfaces, fast sites, and shipping
+      things that stay simple to maintain.
+    </p>
+    <p class="mt-3 text-secondary">
+      Outside of code, I'm usually reading, watching a movie, or working through my games backlog.
+    </p>
+
+    <div class="-ml-2 mt-4 flex items-center gap-1">
+      <a
+        href={GITHUB_URL}
+        aria-label="GitHub"
+        title="GitHub"
+        target="_blank"
+        rel="noreferrer noopener"
+        class="rounded-lg p-2 text-secondary hover:bg-hover hover:text-primary"
+      >
+        <Github class="h-[18px] w-[18px]" aria-hidden="true" />
+      </a>
+      <a
+        href={LINKEDIN_URL}
+        aria-label="LinkedIn"
+        title="LinkedIn"
+        target="_blank"
+        rel="noreferrer noopener"
+        class="rounded-lg p-2 text-secondary hover:bg-hover hover:text-primary"
+      >
+        <Linkedin class="h-[18px] w-[18px]" aria-hidden="true" />
+      </a>
+      <a
+        href={`mailto:${EMAIL}`}
+        aria-label="Email"
+        title="Email"
+        class="rounded-lg p-2 text-secondary hover:bg-hover hover:text-primary"
+      >
+        <Mail class="h-[18px] w-[18px]" aria-hidden="true" />
+      </a>
+    </div>
+
+    <p class="mt-3 flex items-center gap-2 text-[13px] text-muted">
+      <span class="relative flex h-2 w-2" aria-hidden="true">
+        <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-dot opacity-75"></span>
+        <span class="relative inline-flex h-2 w-2 rounded-full bg-dot"></span>
+      </span>
+      <a class="link" href="#contact">{AVAILABILITY}</a>
+    </p>
+  </div>
+</header>

@@ -1,0 +1,76 @@
+---
+import { ArrowUpRight, Github } from "lucide-astro"
+import { Image } from "astro:assets"
+
+interface Props {
+  project: Project
+}
+
+const { project } = Astro.props
+const live = project.live
+---
+
+<li class="group">
+  <div class="-mx-3 flex items-start gap-3 rounded-xl px-3 py-3 transition-colors hover:bg-hover sm:gap-4">
+    <a
+      href={live ?? project.github}
+      title={project.name}
+      target="_blank"
+      rel="noreferrer noopener"
+      class="shrink-0"
+    >
+      <Image
+        src={project.img}
+        alt={`${project.name} screenshot`}
+        width={400}
+        height={225}
+        loading="lazy"
+        class="aspect-video w-24 rounded-lg border border-border object-cover transition-colors group-hover:border-muted/40 sm:w-40"
+      />
+    </a>
+
+    <div class="min-w-0 flex-1 border-b border-border pb-3 group-hover:border-transparent">
+      <div class="flex items-baseline justify-between gap-3">
+        <a
+          href={live ?? project.github}
+          title={project.name}
+          target="_blank"
+          rel="noreferrer noopener"
+          class="min-w-0 text-sm font-medium text-primary group-hover:text-accent"
+        >
+          {project.name}
+        </a>
+        <span class="shrink-0 font-mono text-xs tabular-nums text-muted">{project.year}</span>
+      </div>
+
+      <p class="mt-1 text-sm text-secondary">{project.description}</p>
+
+      <div class="-ml-1.5 mt-1.5 flex items-center gap-1 text-muted">
+        {live && (
+          <a
+            href={live}
+            aria-label={`Open ${project.name}`}
+            title="Live site"
+            target="_blank"
+            rel="noreferrer noopener"
+            class="rounded-md p-1.5 hover:text-accent"
+          >
+            <ArrowUpRight class="h-4 w-4" aria-hidden="true" />
+          </a>
+        )}
+        {project.github && (
+          <a
+            href={project.github}
+            aria-label={`${project.name} on GitHub`}
+            title="Source code"
+            target="_blank"
+            rel="noreferrer noopener"
+            class="rounded-md p-1.5 hover:text-accent"
+          >
+            <Github class="h-4 w-4" aria-hidden="true" />
+          </a>
+        )}
+      </div>
+    </div>
+  </div>
+</li>

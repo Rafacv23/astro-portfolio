@@ -1,6 +1,7 @@
 ---
 import { Github, Linkedin, Mail, Link as LinkIcon } from "lucide-astro"
 import { Image } from "astro:assets"
+import Bio from "@components/Bio.astro"
 import { EMAIL, GITHUB_URL, LINKEDIN_URL } from "@lib/constants"
 ---
 
@@ -20,14 +21,7 @@ import { EMAIL, GITHUB_URL, LINKEDIN_URL } from "@lib/constants"
       <span class="font-semibold">Rafa Canosa</span> is a software developer.
     </h1>
 
-    <p class="mt-3 text-secondary">
-      I build web applications at <a class="link" href="https://lockzonehub.com" target="_blank" rel="noreferrer noopener">Lockzone</a>,
-      working remotely from Spain. I care about clean interfaces, fast sites, and shipping
-      things that stay simple to maintain.
-    </p>
-    <p class="mt-3 text-secondary">
-      Outside of code, I'm usually reading, watching a movie, or working through my games backlog.
-    </p>
+    <Bio class="mt-3" />
 
     <div class="-ml-2 mt-4 flex items-center gap-1">
       <a

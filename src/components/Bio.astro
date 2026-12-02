@@ -1,0 +1,18 @@
+---
+interface Props {
+  class?: string
+}
+
+const { class: className } = Astro.props
+---
+
+<div class:list={["flex flex-col gap-3 text-secondary", className]}>
+  <p>
+    I build web applications at <a class="link" href="https://lockzonehub.com" target="_blank" rel="noreferrer noopener">Lockzone</a>,
+    working remotely from Spain. I care about clean interfaces, fast sites, and shipping
+    things that stay simple to maintain.
+  </p>
+  <p>
+    Outside of code, I'm usually reading, watching a movie, or working through my games backlog.
+  </p>
+</div>

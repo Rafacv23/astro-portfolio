@@ -1,10 +1,11 @@
 ---
-import { BookOpen, Clapperboard, Gamepad2 } from "lucide-astro"
+import { BookOpen, Clapperboard, Gamepad2, Headphones } from "lucide-astro"
 
 const cells = [
   { key: "reading", label: "Reading", Icon: BookOpen },
   { key: "watched", label: "Watched", Icon: Clapperboard },
   { key: "playing", label: "Playing", Icon: Gamepad2 },
+  { key: "listened", label: "Last played", Icon: Headphones },
 ] as const
 ---
 
@@ -16,7 +17,7 @@ const cells = [
 
   <div id="currently-block" class="flex flex-col gap-3">
     <h3 class="text-xs font-semibold uppercase tracking-wider text-secondary">Currently</h3>
-    <ul class="grid gap-3 sm:grid-cols-3">
+    <ul class="grid gap-3 sm:grid-cols-2">
       {cells.map(({ key, label, Icon }) => (
         <li
           data-now-cell={key}
@@ -30,7 +31,7 @@ const cells = [
               <div class="h-3 w-1/2 animate-pulse rounded bg-zinc-800/70"></div>
             </div>
             <div data-now-content class="mt-0.5 hidden">
-              <p data-now-title class="text-sm font-medium text-primary"></p>
+              <a data-now-title class="text-sm font-medium text-primary [&[href]]:hover:text-accent" target="_blank" rel="noopener noreferrer"></a>
               <p data-now-subtitle class="hidden text-xs text-secondary"></p>
             </div>
           </div>
@@ -66,7 +67,10 @@ const cells = [
         const title = cell.querySelector("[data-now-title]")
         const subtitle = cell.querySelector("[data-now-subtitle]")
 
-        if (title) title.textContent = item.title
+        if (title) {
+          title.textContent = item.title
+          if (item.url) title.setAttribute("href", item.url)
+        }
         if (subtitle && item.subtitle) {
           subtitle.textContent = item.subtitle
           subtitle.classList.remove("hidden")

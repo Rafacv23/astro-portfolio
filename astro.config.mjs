@@ -17,6 +17,9 @@ export default defineConfig({
       RESEND_API_KEY: envField.string({ context: "server", access: "secret", optional: true }),
       CONTACT_TO_EMAIL: envField.string({ context: "server", access: "secret", optional: true }),
       NOTION_TOKEN: envField.string({ context: "server", access: "secret", optional: true }),
+      SPOTIFY_CLIENT_ID: envField.string({ context: "server", access: "secret", optional: true }),
+      SPOTIFY_CLIENT_SECRET: envField.string({ context: "server", access: "secret", optional: true }),
+      SPOTIFY_REFRESH_TOKEN: envField.string({ context: "server", access: "secret", optional: true }),
     },
   },
   // Strips trailing slashes, so old /en/ URLs also reach the redirects below.

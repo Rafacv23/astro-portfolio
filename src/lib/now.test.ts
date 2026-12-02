@@ -1,6 +1,6 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
-import { mapNotionResult } from "./now.ts"
+import { mapNotionResult, mapSpotifyRecent } from "./now.ts"
 
 test("maps a Notion book result to title only when Autor is an unresolved relation", () => {
   const raw = {
@@ -99,4 +99,25 @@ test("returns undefined for empty results or missing title", () => {
     undefined,
   )
   assert.equal(mapNotionResult(null), undefined)
+})
+
+test("maps Spotify recently-played to track, artists and url", () => {
+  const raw = {
+    items: [
+      {
+        track: {
+          name: "Everything In Its Right Place",
+          artists: [{ name: "Radiohead" }, { name: "Guest" }],
+          external_urls: { spotify: "https://open.spotify.com/track/abc" },
+        },
+      },
+    ],
+  }
+  assert.deepEqual(mapSpotifyRecent(raw), {
+    title: "Everything In Its Right Place",
+    subtitle: "Radiohead, Guest",
+    url: "https://open.spotify.com/track/abc",
+  })
+  assert.equal(mapSpotifyRecent({ items: [] }), undefined)
+  assert.equal(mapSpotifyRecent(null), undefined)
 })

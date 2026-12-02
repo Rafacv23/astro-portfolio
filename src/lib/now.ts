@@ -1,12 +1,14 @@
 export type NowItem = {
   title: string
   subtitle?: string
+  url?: string
 }
 
 export type NowResponse = {
   reading?: NowItem
   watched?: NowItem
   playing?: NowItem
+  listened?: NowItem
 }
 
 type NotionProperty = {
@@ -151,19 +153,76 @@ async function fetchPlaying(token: string): Promise<NowItem | undefined> {
   return mapNotionResult(completed, "Plataforma")
 }
 
-export async function fetchNow(env: { notionToken?: string }): Promise<NowResponse> {
-  const token = env.notionToken
-  if (!token) return {}
+type SpotifyRecentResponse = {
+  items?: {
+    track?: {
+      name?: string
+      artists?: { name?: string }[]
+      external_urls?: { spotify?: string }
+    }
+  }[]
+}
 
+export function mapSpotifyRecent(raw: unknown): NowItem | undefined {
+  const track = (raw as SpotifyRecentResponse | null)?.items?.[0]?.track
+  const title = track?.name?.trim()
+  if (!title) return undefined
+  const subtitle = track?.artists?.map((a) => a.name?.trim()).filter(Boolean).join(", ")
+  const url = track?.external_urls?.spotify
+  return {
+    title,
+    ...(subtitle ? { subtitle } : {}),
+    ...(url ? { url } : {}),
+  }
+}
+
+export type SpotifyEnv = {
+  spotifyClientId?: string
+  spotifyClientSecret?: string
+  spotifyRefreshToken?: string
+}
+
+async function fetchListened(env: SpotifyEnv): Promise<NowItem | undefined> {
+  const { spotifyClientId: id, spotifyClientSecret: secret, spotifyRefreshToken: refresh } = env
+  if (!id || !secret || !refresh) return undefined
+
+  const tokenRes = await fetch("https://accounts.spotify.com/api/token", {
+    method: "POST",
+    headers: {
+      Authorization: `Basic ${btoa(`${id}:${secret}`)}`,
+      "Content-Type": "application/x-www-form-urlencoded",
+    },
+    body: new URLSearchParams({ grant_type: "refresh_token", refresh_token: refresh }),
+  })
+  if (!tokenRes.ok) throw new Error(`Spotify token HTTP ${tokenRes.status}`)
+  const { access_token } = (await tokenRes.json()) as { access_token?: string }
+  if (!access_token) throw new Error("Spotify token missing")
+
+  const res = await fetch("https://api.spotify.com/v1/me/player/recently-played?limit=1", {
+    headers: { Authorization: `Bearer ${access_token}` },
+  })
+  if (!res.ok) throw new Error(`Spotify recently-played HTTP ${res.status}`)
+  return mapSpotifyRecent(await res.json())
+}
+
+async function fetchNotion(token?: string): Promise<NowResponse> {
+  if (!token) return {}
   const [reading, watched, playing] = await Promise.allSettled([
     fetchReading(token),
     fetchWatched(token),
     fetchPlaying(token),
   ])
-
   const out: NowResponse = {}
   if (reading.status === "fulfilled" && reading.value) out.reading = reading.value
   if (watched.status === "fulfilled" && watched.value) out.watched = watched.value
   if (playing.status === "fulfilled" && playing.value) out.playing = playing.value
   return out
+}
+
+export async function fetchNow(env: { notionToken?: string } & SpotifyEnv): Promise<NowResponse> {
+  const [notion, listened] = await Promise.all([
+    fetchNotion(env.notionToken),
+    fetchListened(env).catch(() => undefined),
+  ])
+  return listened ? { ...notion, listened } : notion
 }

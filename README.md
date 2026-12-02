@@ -44,6 +44,20 @@ The About section fetches `GET /api/now` (cached at the CDN for 10 minutes), whi
 3. In Notion, open each of the three databases (**Libros**, **Películas**, and **Videojuegos** — plus the **Autores** database if you want book authors resolved), click the **`•••`** menu in the top-right corner → **Connections** → **Connect to**, and select your integration.
 4. Set `NOTION_TOKEN` in your local `.env` and in Vercel under **Project → Settings → Environment Variables**, then redeploy.
 
+## "Last played" (Spotify)
+
+`GET /api/now` also returns the last track played on Spotify (`user-read-recently-played`).
+
+1. Go to the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard) and click **Create app** (select **Web API**).
+2. Add `http://127.0.0.1:3000/callback` as a **Redirect URI**.
+3. Copy the app's **Client ID** and **Client Secret** from **Settings**.
+4. Run the one-off script and approve access in the browser:
+   ```sh
+   SPOTIFY_CLIENT_ID=... SPOTIFY_CLIENT_SECRET=... node scripts/spotify-token.mjs
+   ```
+   It prints `SPOTIFY_REFRESH_TOKEN`.
+5. Set `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`, and `SPOTIFY_REFRESH_TOKEN` in `.env` and in Vercel, then redeploy.
+
 ---
 
 ## My Profile

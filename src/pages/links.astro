@@ -4,8 +4,7 @@ import { Code2, Github, Linkedin, Twitter, Book, ArrowUpRight } from "lucide-ast
 import { Image } from "astro:assets"
 import Layout from "@layouts/Layout.astro"
 import BackLink from "@components/ui/BackLink.astro"
-import Bio from "@components/Bio.astro"
-import Work from "@components/Work.astro"
+import About from "@components/About.astro"
 import { GITHUB_URL, LINKEDIN_URL } from "@lib/constants"
 
 const links = [
@@ -65,9 +64,7 @@ const links = [
 
     <section class="mt-14">
       <h2 class="text-[13px] text-muted lowercase">About me</h2>
-      <Bio class="mt-3" />
-      <h3 class="mt-8 mb-1 text-[13px] text-muted lowercase">Work</h3>
-      <Work />
+      <div class="mt-3"><About /></div>
     </section>
   </main>
 </Layout>

@@ -10,7 +10,7 @@ const { title, more } = Astro.props;
 ---
 
 <section id={title.toLowerCase()} class="scroll-mt-24">
-    <header class="flex justify-between items-center mb-8">
+    <header class="reveal flex justify-between items-center mb-8">
         <h2 class="text-3xl font-bold mb-4 text-primary">{title}</h2>
         {more ? 
         <a href="/projects" class="group mb-2 inline-flex items-center font-semibold leading-tight hover:text-accent text-sm gap-1 text-secondary">

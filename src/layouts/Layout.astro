@@ -22,5 +22,27 @@ import Footer from '@components/Footer.astro';
 		<slot />
 		<Footer/>
 		<ClientRouter/>
+		<script>
+			// Scroll reveal: elements entering together stagger via --i (see global.css).
+			// .reveal-on is what hides unrevealed elements, so if this script never runs nothing is hidden.
+			// ClientRouter replaces <html> attributes on navigation, hence re-adding it after each swap.
+			const enable = () => document.documentElement.classList.add("reveal-on")
+			enable()
+			document.addEventListener("astro:after-swap", enable)
+
+			let io: IntersectionObserver | undefined
+			document.addEventListener("astro:page-load", () => {
+				io?.disconnect()
+				io = new IntersectionObserver((entries) => {
+					entries.filter((e) => e.isIntersecting).forEach((e, i) => {
+						const el = e.target as HTMLElement
+						el.style.setProperty("--i", String(Math.min(i, 5))) // cap so a hash jump doesn't queue seconds of delay
+						el.classList.add("is-visible")
+						io?.unobserve(el)
+					})
+				}, { rootMargin: "0px 0px -10% 0px" })
+				document.querySelectorAll(".reveal").forEach((el) => io?.observe(el))
+			})
+		</script>
 	</body>
 </html>

@@ -11,7 +11,7 @@ const cells = [
 
 <div class="mb-12 flex flex-col gap-6">
   <!-- TODO(copy): review -->
-  <p class="text-sm leading-relaxed text-zinc-300">
+  <p class="reveal text-sm leading-relaxed text-zinc-300">
     I'm a software developer based in Spain, currently building web applications remotely at Lockzone. I care about clean interfaces, fast sites, and shipping things that stay simple to maintain. Outside of code, I'm usually reading, watching a movie, or working through my games backlog.
   </p>
 
@@ -21,14 +21,14 @@ const cells = [
       {cells.map(({ key, label, Icon }) => (
         <li
           data-now-cell={key}
-          class="flex items-start gap-3 rounded-md bg-card p-3.5 ring-1 ring-slate-200/10"
+          class="reveal flex items-start gap-3 rounded-md bg-card p-3.5 ring-1 ring-slate-200/10"
         >
           <Icon class="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
           <div class="min-w-0 flex-1">
             <p class="text-xs text-secondary">{label}</p>
             <div data-now-skeleton class="mt-1.5 flex flex-col gap-1.5" aria-hidden="true">
-              <div class="h-3.5 w-3/4 animate-pulse rounded bg-zinc-800"></div>
-              <div class="h-3 w-1/2 animate-pulse rounded bg-zinc-800/70"></div>
+              <div class="h-3.5 w-3/4 shimmer rounded bg-zinc-800"></div>
+              <div class="h-3 w-1/2 shimmer rounded bg-zinc-800/70"></div>
             </div>
             <div data-now-content class="mt-0.5 hidden">
               <a data-now-title class="text-sm font-medium text-primary [&[href]]:hover:text-accent" target="_blank" rel="noopener noreferrer"></a>

@@ -9,7 +9,7 @@ const sortedProjects = getSortedProjects();
 
 <Layout title="Projects | Rafa Canosa" description="All the Rafa Canosa projects.">
     <main class="px-4 sm:px-6 lg:px-8">
-        <header class="mb-8" id="start">
+        <header class="reveal mb-8" id="start">
             <a href="/" title="Back" class="group mb-2 inline-flex items-center font-semibold leading-tight text-teal-300 text-sm gap-1">
                 <ArrowLeft/>
                 Back
@@ -21,7 +21,7 @@ const sortedProjects = getSortedProjects();
                 <Card project={project}/>
             ))}
         </ul>
-        <a href="#start" title="Back to top" class="h-10 px-5 justify-center rounded-xl text-sm font-medium cursor-pointer select-none transition ease-in active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus text-slate-100 hover:text-teal-300 hover:transition-colors mt-8 flex items-center gap-2">
+        <a href="#start" title="Back to top" class="h-10 px-5 justify-center rounded-xl text-sm font-medium cursor-pointer select-none transition ease-in active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus text-slate-100 hover:text-accent mt-8 flex items-center gap-2">
             <ArrowTop/>
             Back to top
         </a>

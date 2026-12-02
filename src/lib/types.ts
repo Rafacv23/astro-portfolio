@@ -1,11 +1,7 @@
 type Project = {
   name: string
-  slug: string
-  languages: string[]
   year: number
-  functionalities: string[]
   img: string
-  important: boolean
   featured?: boolean
   description: string
   live?: string
@@ -30,7 +26,7 @@ type Job = {
 
 type Education = {
   school: string
-  degree: string
   location: string
   url?: string | null
+  degrees: string[]
 }

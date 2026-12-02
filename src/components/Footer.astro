@@ -1,5 +1,5 @@
 ---
-import { Github, Linkedin, Mail } from "lucide-astro"
+import { Github, Linkedin, Mail, Link as LinkIcon } from "lucide-astro"
 import { EMAIL, GITHUB_URL, LINKEDIN_URL } from "@lib/constants"
 
 const year = new Date().getFullYear()
@@ -7,6 +7,7 @@ const links = [
   { title: "GitHub", href: GITHUB_URL, Icon: Github },
   { title: "LinkedIn", href: LINKEDIN_URL, Icon: Linkedin },
   { title: "Email", href: `mailto:${EMAIL}`, Icon: Mail },
+  { title: "All links", href: "/links", Icon: LinkIcon },
 ]
 ---
 
@@ -19,7 +20,7 @@ const links = [
           href={href}
           aria-label={title}
           title={title}
-          target={href.startsWith("mailto:") ? undefined : "_blank"}
+          target={href.startsWith("http") ? "_blank" : undefined}
           rel="noreferrer noopener"
           class="inline-flex rounded-lg p-2 hover:bg-hover hover:text-primary"
         >

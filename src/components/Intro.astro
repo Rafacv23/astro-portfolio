@@ -1,7 +1,7 @@
 ---
-import { Github, Linkedin, Mail } from "lucide-astro"
+import { Github, Linkedin, Mail, Link as LinkIcon } from "lucide-astro"
 import { Image } from "astro:assets"
-import { AVAILABILITY, EMAIL, GITHUB_URL, LINKEDIN_URL } from "@lib/constants"
+import { EMAIL, GITHUB_URL, LINKEDIN_URL } from "@lib/constants"
 ---
 
 <header class="flex items-start gap-4">
@@ -58,14 +58,14 @@ import { AVAILABILITY, EMAIL, GITHUB_URL, LINKEDIN_URL } from "@lib/constants"
       >
         <Mail class="h-[18px] w-[18px]" aria-hidden="true" />
       </a>
+      <a
+        href="/links"
+        aria-label="All links"
+        title="All links"
+        class="rounded-lg p-2 text-secondary hover:bg-hover hover:text-primary"
+      >
+        <LinkIcon class="h-[18px] w-[18px]" aria-hidden="true" />
+      </a>
     </div>
-
-    <p class="mt-3 flex items-center gap-2 text-[13px] text-muted">
-      <span class="relative flex h-2 w-2" aria-hidden="true">
-        <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-dot opacity-75"></span>
-        <span class="relative inline-flex h-2 w-2 rounded-full bg-dot"></span>
-      </span>
-      <a class="link" href="#contact">{AVAILABILITY}</a>
-    </p>
   </div>
 </header>

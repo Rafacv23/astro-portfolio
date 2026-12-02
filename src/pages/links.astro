@@ -1,20 +1,21 @@
 ---
+// TODO(copy): review
 import Layout from "@layouts/Layout.astro";
 import { SITE_DESCRIPTION } from "@lib/constants";
 import Tabs from "@components/ui/Tabs.astro";
 import { Image } from "astro:assets";
 ---
 
-<Layout title="Rafa Canosa Links" description={SITE_DESCRIPTION}>
+<Layout title="Links | Rafa Canosa" description="Where to find Rafa Canosa online: GitHub, LinkedIn, blog, and more.">
     <main class="h-dvh text-center items-center flex flex-col gap-8">
         <Image
             class="rounded-xl shadow-xs transition hover:shadow-accent hover:shadow-lg"
             src="/avatar.avif"
-            alt="Rafa Canosa photo"
+            alt="Rafa Canosa"
             width={150}
             height={150}
         />
-        <h1 class="mb-8 text-4xl">All my Links</h1>
+        <h1 class="mb-8 text-4xl">Find me online</h1>
         <Tabs />
     </main>
 </Layout>

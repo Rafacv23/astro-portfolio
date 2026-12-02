@@ -1,4 +1,5 @@
 export const SITE_URL = "https://www.rafacanosa.dev"
-export const SITE_NAME = "Rafa Canosa | Engineer & Web Developer Portfolio"
+// TODO(copy): review
+export const SITE_NAME = "Rafa Canosa | Software Developer"
 export const SITE_DESCRIPTION =
-  "Portfolio of Rafa Canosa, Engineer & Frontend web application developer. Explore my projects and skills in web development."
+  "Rafa Canosa is a software developer at Lockzone, working remotely from Spain. Experience, side projects, and a way to get in touch."

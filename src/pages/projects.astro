@@ -1,4 +1,5 @@
 ---
+// TODO(copy): review (also every description in src/lib/data/projects.json)
 import Card from "@components/Card.astro";
 import Layout from "@layouts/Layout.astro";
 import { getSortedProjects } from "@lib/projects";
@@ -7,14 +8,14 @@ import ArrowTop from "@lib/icons/ArrowTop.astro";
 const sortedProjects = getSortedProjects();
 ---
 
-<Layout title="Projects | Rafa Canosa" description="All the Rafa Canosa projects.">
+<Layout title="Projects | Rafa Canosa" description="Side projects by Rafa Canosa: web apps, APIs, games, and tools built over the years.">
     <main class="px-4 sm:px-6 lg:px-8">
         <header class="reveal mb-8" id="start">
             <a href="/" title="Back" class="group mb-2 inline-flex items-center font-semibold leading-tight text-teal-300 text-sm gap-1">
                 <ArrowLeft/>
                 Back
             </a>
-            <h1 class="text-3xl font-bold mb-4">All Projects</h1>
+            <h1 class="text-3xl font-bold mb-4">Side projects</h1>
         </header>
         <ul>
             {sortedProjects.map((project) => (

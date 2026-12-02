@@ -20,7 +20,7 @@
       ],
       "img": "/f1-connect-api-img.avif",
       "important": true,
-      "description": "F1 API Dev a free, easy-to-use api that is ready for development. Its modern and efficient design allows for a multitude of applications at once. It also has an official sdk available via NPM.",
+      "description": "A free, easy-to-use Formula 1 API ready for your next project, with up-to-date docs and an official SDK on npm.",
       "live": "https://f1api.dev",
       "github": "https://github.com/Rafacv23/F1-api"
     },
@@ -69,7 +69,7 @@
       ],
       "img": "/alcampo-landing-img.avif",
       "important": true,
-      "description": "Corporate landing page for Alcampo Bustarviejo focused on showcasing local offering, building neighborhood trust, and driving store visits and contact.",
+      "description": "Landing page for Alcampo Bustarviejo that showcases the local store, builds neighborhood trust, and drives visits and contact.",
       "live": "https://alcampobustarviejo.es"
     },
     {
@@ -85,7 +85,7 @@
       ],
       "img": "/ninjapath-img.avif",
       "important": true,
-      "description": "Ninja Path is a free URL shortener built with Astro and a database from Supabase. You can create your own URLs with one click.",
+      "description": "A free URL shortener built with Astro and Supabase. Create a short link in one click.",
       "live": "https://ninjapath.vercel.app/",
       "github": "https://github.com/Rafacv23/ninjapath-free-url-shortener"
     },
@@ -109,7 +109,7 @@
       ],
       "img": "/pokewordle-img.avif",
       "important": true,
-      "description": "PokeWordle it's a SPA game where you have 7 attempts to guest a secret Pokemon.",
+      "description": "A Wordle-style game where you have 7 attempts to guess a secret Pokémon.",
       "live": "https://pokemonwordle.vercel.app/",
       "github": "https://github.com/Rafacv23/pokewordle"
     },
@@ -138,7 +138,7 @@
       ],
       "img": "/bookmendator-img.avif",
       "important": true,
-      "description": "Bookmendator is an application that recommends books based on your interests and preferences through a personalized AI.",
+      "description": "Book recommendations tailored to your interests and preferences, powered by AI.",
       "live": "https://bookmendator.vercel.app/",
       "github": "https://github.com/Rafacv23/bookmendator"
     },
@@ -163,7 +163,7 @@
       ],
       "img": "/topspin-img.webp",
       "important": true,
-      "description": "A Full-Stack Tennis Tournament Manager and Leaderboard App, Built With Modern Technologies. Track Players, View Turnaments, Check Match Results By Round and Set, and Sync Events With Your Calendar.",
+      "description": "A full-stack tennis tournament manager and leaderboard. Track players, browse tournaments, check results by round and set, and sync events with your calendar.",
       "live": "https://topspin2kworldtour.vercel.app/",
       "github": "https://github.com/Rafacv23/top-spin-2k-world-tour"
     },
@@ -192,7 +192,7 @@
       ],
       "img": "/supermarket-management-img.avif",
       "important": true,
-      "description": "Supermarket Management is a web application that allows you to manage orders for a supermarket. It has an exclusive login for employees and a database Own data. And multiplatform availability thanks to its PWA technology.",
+      "description": "A web app for managing supermarket orders, with employee-only login, its own database, and installable as a PWA.",
       "live": "https://supermarket-management-woad.vercel.app/",
       "github": "https://github.com/Rafacv23/supermarket-management"
     },
@@ -218,7 +218,7 @@
       ],
       "img": "/cinepass-img.avif",
       "important": true,
-      "description": "CinePass is a cinema ticket booking system featuring user authentication and registration.",
+      "description": "A cinema ticket booking system with user registration and authentication.",
       "live": "https://cinepass-jade.vercel.app/",
       "github": "https://github.com/Rafacv23/cinema-ticketing"
     },
@@ -242,7 +242,7 @@
       ],
       "img": "/redditly-img.avif",
       "important": true,
-      "description": "Redditly it's a open-source reddit client to manage your favorite posts and subreddits.",
+      "description": "An open-source Reddit client to keep track of your favorite posts and subreddits.",
       "live": "https://redditly.vercel.app/",
       "github": "https://github.com/Rafacv23/redditly"
     },
@@ -266,7 +266,7 @@
       ],
       "img": "/digger-browser.avif",
       "important": true,
-      "description": "Digger browser is a search engine that analyzes the main results of search engines and summarizes them with the help of AI. Also available in desktop version for MacOS and Windows.",
+      "description": "A search engine that reads the top results from other search engines and summarizes them with AI. Also available as a desktop app for macOS and Windows.",
       "live": "https://digger-browser.vercel.app/",
       "github": "https://github.com/Rafacv23/digger-browser"
     },
@@ -282,7 +282,7 @@
       ],
       "img": "/f1-api-live.avif",
       "important": true,
-      "description": "Page showing F1 API results in real time with a modern user interface.",
+      "description": "Live Formula 1 results from F1 API Dev in a clean, modern interface.",
       "live": "https://live.f1api.dev",
       "github": "https://github.com/Rafacv23/f1api-live"
     },
@@ -299,7 +299,7 @@
       ],
       "img": "/taberna-precursor-img.avif",
       "important": false,
-      "description": "Taberna Precursor is a videogame news website written in spanish. Was developed with the latest technologies in web development wich provides a great performance and escalability.",
+      "description": "A Spanish-language video game news site, built for speed and easy scaling.",
       "live": "https://taberna-precursor.vercel.app/",
       "github": "https://github.com/Rafacv23/news-app"
     },
@@ -315,7 +315,7 @@
       ],
       "img": "/copy-paste-ui-img.avif",
       "important": false,
-      "description": "CopyPasteUi is an open source reusable component library made with TailwindCSS. It's has their own documentation page.",
+      "description": "An open-source library of reusable Tailwind CSS components, with its own documentation site.",
       "live": "https://copy-paste-ui.vercel.app/",
       "github": "https://github.com/Rafacv23/copy-paste-ui"
     },
@@ -327,7 +327,7 @@
       "functionalities": ["Local storage saves", "Upgrades", "Restart option"],
       "img": "/miaudle-img.avif",
       "important": false,
-      "description": "Miaudle is an incremental and clicker game where you collect adorable cats. You can use the cats you collect to purchase various upgrades, which will increase your cat generation rate per second.",
+      "description": "An incremental clicker game where you collect cats and spend them on upgrades to boost your cats-per-second.",
       "live": "https://miaudle.vercel.app/",
       "github": "https://github.com/Rafacv23/idle-game"
     },
@@ -344,7 +344,7 @@
       ],
       "img": "/your-own-cv-img.avif",
       "important": true,
-      "description": "Your Own CV allows you to create your own resume in pdf format in just a few minutes.",
+      "description": "Create your own resume as a PDF in just a few minutes.",
       "live": "https://your-own-cv.vercel.app/",
       "github": "https://github.com/Rafacv23/your-own-cv"
     },
@@ -360,7 +360,7 @@
         "Stop/Start option"
       ],
       "img": "/pomodoro-img.avif",
-      "description": "The Pomodoro Timer is a productivity tool that helps users manage their work time effectively. This React-based application allows users to break down work into intervals, typically 25 minutes in length, separated by short breaks. With a clean and intuitive user interface.",
+      "description": "A React Pomodoro timer that splits your work into focused intervals separated by short breaks.",
       "live": "https://pomodoro-react-drab.vercel.app/",
       "github": "https://github.com/Rafacv23/Projects/tree/main/06-pomodoro-react"
     },
@@ -376,7 +376,7 @@
         "Timer fully customizable"
       ],
       "img": "/reloj-img.avif",
-      "description": "A simple web application built with React and CSS that serves as a clock, stopwatch, and timer. You can also create custom timers.",
+      "description": "A clock, stopwatch, and timer built with React and CSS, with support for custom timers.",
       "live": "https://timer-app-taupe.vercel.app/",
       "github": "https://github.com/Rafacv23/timer-app"
     },
@@ -391,7 +391,7 @@
         "14 Different currencies to exchange",
         "Toggle option to switch between to currencies"
       ],
-      "description": "This is a simple Currency Converter web application built with React and native CSS. It allows users to convert between different currencies using real-time exchange rates fetched from a third-party API.",
+      "description": "A currency converter built with React and CSS, using real-time exchange rates from a third-party API.",
       "img": "/currency-converter-img.avif",
       "live": "https://currency-converter-nu-eight.vercel.app/",
       "github": "https://github.com/Rafacv23/currency-converter"
@@ -409,7 +409,7 @@
         "Results and points for the Drivers and Constructors championships",
         "React router for navigation"
       ],
-      "description": "A web application created using React and CSS that offers in-depth information on Formula 1 races, drivers, teams, and season statistics. Stay up-to-date with upcoming races and explore the rich history of Formula 1.",
+      "description": "Formula 1 races, drivers, teams, and season stats in one React app. Stay up to date with upcoming races and explore F1 history.",
       "live": "https://f1-app-three.vercel.app/",
       "github": "https://github.com/Rafacv23/f1-app"
     },
@@ -426,7 +426,7 @@
         "Each question has been categorized by its difficulty",
         "React router for navigation"
       ],
-      "description": "This project is a quiz game developed in React using Vite and React Router. There are 20 questions in the game, and the player must choose the correct option from 4 possible choices for each question.",
+      "description": "A 20-question quiz built with React, Vite, and React Router. Pick the right answer out of four for each question.",
       "img": "/quizz-game-img.avif",
       "github": "https://github.com/Rafacv23/questions-game"
     },
@@ -442,7 +442,7 @@
         "Filtering is available for every category",
         "React router for navigation"
       ],
-      "description": "The Supermarket Service app is a powerful tool designed to streamline the shopping experience. Leveraging a robust API built on Supabase, this application provides effortless access to a wide range of product data. Enabling users to find desired products with ease by allowing them to browse, search, and apply filters.",
+      "description": "Browse, search, and filter supermarket products through an API built on Supabase.",
       "img": "/supermarket-service-img.avif",
       "github": "https://github.com/Rafacv23/supermarket-app"
     }

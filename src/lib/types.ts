@@ -22,7 +22,7 @@ type Job = {
   url: string
   projects: {
     name: string
-    description: string
+    description?: string
     stack: string[]
     link: string | null
   }[]

@@ -44,7 +44,9 @@ const initials = (name: string) => name.charAt(0).toUpperCase()
                 ) : (
                   <span class="text-primary">{project.name}</span>
                 )}
-                <span class="text-muted"> — {project.description}</span>
+                {project.description && (
+                  <span class="text-muted"> — {project.description}</span>
+                )}
               </li>
             ))}
           </ul>

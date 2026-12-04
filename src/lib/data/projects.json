@@ -1,0 +1,183 @@
+{
+  "projects": [
+    {
+      "name": "F1 API Dev",
+      "year": 2024,
+      "img": "/f1-connect-api-img.avif",
+      "featured": true,
+      "description": "A free, easy-to-use Formula 1 API ready for your next project, with up-to-date docs and an official SDK on npm.",
+      "live": "https://f1api.dev",
+      "github": "https://github.com/Rafacv23/F1-api"
+    },
+    {
+      "name": "OpenBacklog",
+      "year": 2026,
+      "img": "/openbacklog-img.avif",
+      "featured": true,
+      "description": "OpenBacklog is an open-source platform to organize your game backlog, decide what to play next, and track your progress with clear planning.",
+      "live": "https://openbacklog.app",
+      "github": "https://github.com/Rafacv23/openbacklog"
+    },
+    {
+      "name": "Alcampo Supermarket Landing",
+      "year": 2026,
+      "img": "/alcampo-landing-img.avif",
+      "featured": true,
+      "description": "Landing page for Alcampo Bustarviejo that showcases the local store, builds neighborhood trust, and drives visits and contact.",
+      "live": "https://alcampobustarviejo.es"
+    },
+    {
+      "name": "Ninja Path",
+      "year": 2024,
+      "img": "/ninjapath-img.avif",
+      "description": "A free URL shortener built with Astro and Supabase. Create a short link in one click.",
+      "live": "https://ninjapath.vercel.app/",
+      "github": "https://github.com/Rafacv23/ninjapath-free-url-shortener"
+    },
+    {
+      "name": "PokeWordle",
+      "year": 2024,
+      "img": "/pokewordle-img.avif",
+      "featured": true,
+      "description": "A Wordle-style game where you have 7 attempts to guess a secret Pokémon.",
+      "live": "https://pokemonwordle.vercel.app/",
+      "github": "https://github.com/Rafacv23/pokewordle"
+    },
+    {
+      "name": "Bookmendator",
+      "year": 2024,
+      "img": "/bookmendator-img.avif",
+      "description": "Book recommendations tailored to your interests and preferences, powered by AI.",
+      "live": "https://bookmendator.vercel.app/",
+      "github": "https://github.com/Rafacv23/bookmendator"
+    },
+    {
+      "name": "Top Spin 2K World Tour",
+      "year": 2024,
+      "img": "/topspin-img.webp",
+      "description": "A full-stack tennis tournament manager and leaderboard. Track players, browse tournaments, check results by round and set, and sync events with your calendar.",
+      "live": "https://topspin2kworldtour.vercel.app/",
+      "github": "https://github.com/Rafacv23/top-spin-2k-world-tour"
+    },
+    {
+      "name": "Supermarket Management",
+      "year": 2024,
+      "img": "/supermarket-management-img.avif",
+      "description": "A web app for managing supermarket orders, with employee-only login, its own database, and installable as a PWA.",
+      "live": "https://supermarket-management-woad.vercel.app/",
+      "github": "https://github.com/Rafacv23/supermarket-management"
+    },
+    {
+      "name": "CinePass",
+      "year": 2024,
+      "img": "/cinepass-img.avif",
+      "description": "A cinema ticket booking system with user registration and authentication.",
+      "live": "https://cinepass-jade.vercel.app/",
+      "github": "https://github.com/Rafacv23/cinema-ticketing"
+    },
+    {
+      "name": "Redditly",
+      "year": 2024,
+      "img": "/redditly-img.avif",
+      "description": "An open-source Reddit client to keep track of your favorite posts and subreddits.",
+      "live": "https://redditly.vercel.app/",
+      "github": "https://github.com/Rafacv23/redditly"
+    },
+    {
+      "name": "Digger Browser",
+      "year": 2024,
+      "img": "/digger-browser.avif",
+      "featured": true,
+      "description": "A search engine that reads the top results from other search engines and summarizes them with AI. Also available as a desktop app for macOS and Windows.",
+      "live": "https://digger-browser.vercel.app/",
+      "github": "https://github.com/Rafacv23/digger-browser"
+    },
+    {
+      "name": "Live F1 Api",
+      "year": 2024,
+      "img": "/f1-api-live.avif",
+      "description": "Live Formula 1 results from F1 API Dev in a clean, modern interface.",
+      "live": "https://live.f1api.dev",
+      "github": "https://github.com/Rafacv23/f1api-live"
+    },
+    {
+      "name": "Taberna Precursor",
+      "year": 2024,
+      "img": "/taberna-precursor-img.avif",
+      "description": "A Spanish-language video game news site, built for speed and easy scaling.",
+      "live": "https://taberna-precursor.vercel.app/",
+      "github": "https://github.com/Rafacv23/news-app"
+    },
+    {
+      "name": "CopyPasteUi",
+      "year": 2024,
+      "img": "/copy-paste-ui-img.avif",
+      "description": "An open-source library of reusable Tailwind CSS components, with its own documentation site.",
+      "live": "https://copy-paste-ui.vercel.app/",
+      "github": "https://github.com/Rafacv23/copy-paste-ui"
+    },
+    {
+      "name": "Miaudle | Idle Game",
+      "year": 2023,
+      "img": "/miaudle-img.avif",
+      "description": "An incremental clicker game where you collect cats and spend them on upgrades to boost your cats-per-second.",
+      "live": "https://miaudle.vercel.app/",
+      "github": "https://github.com/Rafacv23/idle-game"
+    },
+    {
+      "name": "Your Own CV",
+      "year": 2024,
+      "img": "/your-own-cv-img.avif",
+      "description": "Create your own resume as a PDF in just a few minutes.",
+      "live": "https://your-own-cv.vercel.app/",
+      "github": "https://github.com/Rafacv23/your-own-cv"
+    },
+    {
+      "name": "Pomodoro",
+      "year": 2022,
+      "img": "/pomodoro-img.avif",
+      "description": "A React Pomodoro timer that splits your work into focused intervals separated by short breaks.",
+      "live": "https://pomodoro-react-drab.vercel.app/",
+      "github": "https://github.com/Rafacv23/Projects/tree/main/06-pomodoro-react"
+    },
+    {
+      "name": "Timer",
+      "year": 2022,
+      "img": "/reloj-img.avif",
+      "description": "A clock, stopwatch, and timer built with React and CSS, with support for custom timers.",
+      "live": "https://timer-app-taupe.vercel.app/",
+      "github": "https://github.com/Rafacv23/timer-app"
+    },
+    {
+      "name": "Currency Converter",
+      "year": 2023,
+      "img": "/currency-converter-img.avif",
+      "description": "A currency converter built with React and CSS, using real-time exchange rates from a third-party API.",
+      "live": "https://currency-converter-nu-eight.vercel.app/",
+      "github": "https://github.com/Rafacv23/currency-converter"
+    },
+    {
+      "name": "F1 App",
+      "year": 2023,
+      "img": "/f1-app-img.avif",
+      "description": "Formula 1 races, drivers, teams, and season stats in one React app. Stay up to date with upcoming races and explore F1 history.",
+      "live": "https://f1-app-three.vercel.app/",
+      "github": "https://github.com/Rafacv23/f1-app"
+    },
+    {
+      "name": "Quiz Game",
+      "year": 2022,
+      "img": "/quizz-game-img.avif",
+      "description": "A 20-question quiz built with React, Vite, and React Router. Pick the right answer out of four for each question.",
+      "live": "https://questions-game-iota.vercel.app/",
+      "github": "https://github.com/Rafacv23/questions-game"
+    },
+    {
+      "name": "Supermarket Service",
+      "year": 2022,
+      "img": "/supermarket-service-img.avif",
+      "description": "Browse, search, and filter supermarket products through an API built on Supabase.",
+      "github": "https://github.com/Rafacv23/supermarket-app"
+    }
+  ]
+}

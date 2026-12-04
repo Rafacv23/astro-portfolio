@@ -1,0 +1,99 @@
+---
+import { Mail, Copy } from "lucide-astro"
+import { AVAILABILITY, EMAIL } from "@lib/constants"
+
+const inputClass =
+  "w-full rounded-lg border border-field bg-surface px-3 py-2 text-sm text-primary placeholder:text-muted/70 outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/20"
+---
+
+<div class="flex flex-col gap-5">
+  <p class="flex items-center gap-2 text-[13px] text-muted">
+    <span class="relative flex h-2 w-2" aria-hidden="true">
+      <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-dot opacity-75"></span>
+      <span class="relative inline-flex h-2 w-2 rounded-full bg-dot"></span>
+    </span>
+    {AVAILABILITY}
+  </p>
+
+  <!-- TODO(copy): review -->
+  <p class="text-sm text-secondary">
+    Have a project in mind, a question, or just want to say hi? Send me a message and I'll get
+    back to you.
+  </p>
+
+  <form id="contact-form" action="/api/contact" method="post" class="flex flex-col gap-3">
+    <div class="grid gap-3 sm:grid-cols-2">
+      <label class="flex flex-col gap-1 text-xs text-muted">
+        Name
+        <input class={inputClass} name="name" required maxlength="100" autocomplete="name" />
+      </label>
+      <label class="flex flex-col gap-1 text-xs text-muted">
+        Email
+        <input class={inputClass} name="email" type="email" required maxlength="254" autocomplete="email" />
+      </label>
+    </div>
+    <label class="flex flex-col gap-1 text-xs text-muted">
+      Message
+      <textarea class={inputClass} name="message" required maxlength="5000" rows="4"></textarea>
+    </label>
+    <!-- Honeypot: hidden from people, bots fill it in. -->
+    <div aria-hidden="true" class="absolute -left-[9999px]">
+      <label>Company <input name="company" tabindex="-1" autocomplete="off" /></label>
+    </div>
+    <div class="flex flex-wrap items-center gap-4">
+      <button
+        type="submit"
+        class="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-bg transition hover:opacity-90 disabled:opacity-50"
+      >
+        Send message
+      </button>
+      <p id="contact-status" role="status" aria-live="polite" class="text-sm text-secondary"></p>
+    </div>
+  </form>
+
+  <div class="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border pt-4 text-[13px] text-secondary">
+    <a href={`mailto:${EMAIL}`} class="link inline-flex items-center gap-1.5">
+      <Mail class="h-4 w-4" aria-hidden="true" />
+      {EMAIL}
+    </a>
+    <button id="copy-email-btn" type="button" class="inline-flex items-center gap-1.5 hover:text-primary">
+      <Copy class="h-3.5 w-3.5" aria-hidden="true" />
+      <span id="copy-email-btn-text">Copy email</span>
+    </button>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const form = document.getElementById("contact-form") as HTMLFormElement | null
+    if (!form) return
+    const status = document.getElementById("contact-status")!
+    const submit = form.querySelector("button[type=submit]") as HTMLButtonElement
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault()
+      submit.disabled = true
+      status.className = "text-sm text-secondary"
+      status.textContent = "Sending…"
+      try {
+        const res = await fetch(form.action, { method: "POST", body: new FormData(form) })
+        status.textContent = await res.text()
+        status.className = `text-sm ${res.ok ? "text-accent" : "text-red-500"}`
+        if (res.ok) form.reset()
+      } catch {
+        status.className = "text-sm text-red-500"
+        status.textContent = "Network error. Please try again."
+      } finally {
+        submit.disabled = false
+      }
+    })
+
+    const btnText = document.getElementById("copy-email-btn-text")!
+    document.getElementById("copy-email-btn")!.addEventListener("click", () => {
+      navigator.clipboard?.writeText("rafacv23@gmail.com").then(() => {
+        btnText.innerText = "Copied!"
+        setTimeout(() => (btnText.innerText = "Copy email"), 2000)
+      }).catch((err) => console.error("Could not copy email:", err))
+    })
+  })
+</script>

@@ -1,0 +1,28 @@
+---
+import "@fontsource-variable/inter"
+import { ClientRouter } from "astro:transitions"
+import "../styles/global.css"
+import SEO from "@components/SEO.astro"
+import Footer from "@components/Footer.astro"
+
+interface Props {
+	title: string
+	description: string
+}
+
+const { title, description } = Astro.props
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<SEO title={title} description={description} />
+	</head>
+	<body>
+		<div class="mx-auto flex min-h-dvh w-full max-w-[560px] flex-col px-6 py-14 sm:py-20">
+			<slot />
+			<Footer />
+		</div>
+		<ClientRouter />
+	</body>
+</html>

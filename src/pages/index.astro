@@ -1,27 +1,37 @@
 ---
-import Layout from '@layouts/es/Layout.astro';
-import Card from '@components/es/Card.astro'
-import { SITE_DESCRIPTION_ES, SITE_NAME_ES, SITE_URL } from '@lib/constants';
-import { getImportantProjects } from '@lib/api/es/projects';
-import Hero from '@components/es/Hero.astro';
-import Section from '@components/ui/Section.astro';
-import Contact from '@components/es/Contact.astro';
+import Layout from "@layouts/Layout.astro"
+import Intro from "@components/Intro.astro"
+import Work from "@components/Work.astro"
+import About from "@components/About.astro"
+import Contact from "@components/Contact.astro"
+import ProjectRow from "@components/ProjectRow.astro"
+import Section from "@components/ui/Section.astro"
+import { SITE_DESCRIPTION, SITE_NAME } from "@lib/constants"
+import { getFeaturedProjects } from "@lib/projects"
 
-const importantProjects = getImportantProjects()
+const featuredProjects = getFeaturedProjects()
 ---
 
-<Layout title={SITE_NAME_ES} description={SITE_DESCRIPTION_ES} canonical={SITE_URL}>
-    <main>
-        <Hero/>
-        <Section title='Proyectos' more>    
-        <ul>
-            {importantProjects.map((project) => (
-                <Card project={project}/>
-            ))}
-        </ul>
+<Layout title={SITE_NAME} description={SITE_DESCRIPTION}>
+  <main class="flex-1">
+    <Intro />
+
+    <Section title="Work">
+      <Work />
     </Section>
-        <Section title='Contacto'>
-            <Contact/>
-        </Section>
-    </main>
+
+    <Section title="Projects" more>
+      <ul>
+        {featuredProjects.map((project) => <ProjectRow project={project} />)}
+      </ul>
+    </Section>
+
+    <Section title="About">
+      <About />
+    </Section>
+
+    <Section title="Contact">
+      <Contact />
+    </Section>
+  </main>
 </Layout>

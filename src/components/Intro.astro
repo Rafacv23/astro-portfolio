@@ -1,0 +1,65 @@
+---
+import { Github, Linkedin, Mail, Link as LinkIcon } from "lucide-astro"
+import { Image } from "astro:assets"
+import Bio from "@components/Bio.astro"
+import { EMAIL, GITHUB_URL, LINKEDIN_URL } from "@lib/constants"
+---
+
+<header class="flex items-start gap-4">
+  <Image
+    src="/avatar.avif"
+    alt="Rafa Canosa"
+    width={72}
+    height={72}
+    loading="eager"
+    fetchpriority="high"
+    class="mt-0.5 h-9 w-9 shrink-0 rounded-full border border-border object-cover object-top"
+  />
+
+  <div class="min-w-0">
+    <h1 class="text-[17px] leading-snug">
+      <span class="font-semibold">Rafa Canosa</span> is a software developer.
+    </h1>
+
+    <Bio class="mt-3" />
+
+    <div class="-ml-2 mt-4 flex items-center gap-1">
+      <a
+        href={GITHUB_URL}
+        aria-label="GitHub"
+        title="GitHub"
+        target="_blank"
+        rel="noreferrer noopener"
+        class="rounded-lg p-2 text-secondary hover:bg-hover hover:text-primary"
+      >
+        <Github class="h-[18px] w-[18px]" aria-hidden="true" />
+      </a>
+      <a
+        href={LINKEDIN_URL}
+        aria-label="LinkedIn"
+        title="LinkedIn"
+        target="_blank"
+        rel="noreferrer noopener"
+        class="rounded-lg p-2 text-secondary hover:bg-hover hover:text-primary"
+      >
+        <Linkedin class="h-[18px] w-[18px]" aria-hidden="true" />
+      </a>
+      <a
+        href={`mailto:${EMAIL}`}
+        aria-label="Email"
+        title="Email"
+        class="rounded-lg p-2 text-secondary hover:bg-hover hover:text-primary"
+      >
+        <Mail class="h-[18px] w-[18px]" aria-hidden="true" />
+      </a>
+      <a
+        href="/links"
+        aria-label="All links"
+        title="All links"
+        class="rounded-lg p-2 text-secondary hover:bg-hover hover:text-primary"
+      >
+        <LinkIcon class="h-[18px] w-[18px]" aria-hidden="true" />
+      </a>
+    </div>
+  </div>
+</header>
